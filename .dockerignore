@@ -1,0 +1,37 @@
+# =============================================================================
+# .dockerignore — Works exactly like .gitignore, but for Docker.
+#
+# When you run "docker build", Docker sends the entire "build context" (the
+# folder you specify) to the Docker daemon.  Files listed here are EXCLUDED
+# from that transfer, which:
+#   1. Speeds up the build (less data sent)
+#   2. Prevents secrets or large files from accidentally ending up in the image
+# =============================================================================
+
+# Maven's local compiled output — the image builds fresh from source.
+target/
+
+# Maven wrapper cache (not needed inside the image)
+.mvn/
+
+# IDE-specific folders — irrelevant inside the container
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+*.settings/
+
+# Git history — the container doesn't need version control metadata
+.git/
+.gitignore
+
+# This file itself — no need to copy it into the image
+.dockerignore
+
+# OS-generated junk files
+.DS_Store
+Thumbs.db
+
+# Log files that might exist locally
+*.log

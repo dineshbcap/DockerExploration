@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  pom.xml — Maven Project Object Model
+  Maven reads this file to understand how to compile and package the project.
+  Think of it as the "recipe" for building the JAR file.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Coordinates that uniquely identify this project in the Maven world -->
+    <groupId>com.example</groupId>       <!-- like a Java package namespace -->
+    <artifactId>docker-hello</artifactId> <!-- name of the output JAR -->
+    <version>1.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <!-- Tell Maven to compile with Java 17 source/target compatibility -->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <build>
+        <plugins>
+            <!--
+              maven-jar-plugin: customises how the final JAR is assembled.
+              We use it here to embed a Main-Class entry in the JAR's MANIFEST.MF
+              so that "java -jar docker-hello-1.0.jar" knows which class to run.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.example.HelloApp</mainClass>
+                        </manifest>
+                    </archive>
+                    <!-- Put the JAR directly in target/ with a predictable name
+                         (no version suffix) so the Dockerfile COPY command is simple. -->
+                    <finalName>app</finalName>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

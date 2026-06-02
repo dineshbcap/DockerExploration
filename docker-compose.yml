@@ -1,0 +1,63 @@
+# =============================================================================
+# DOCKER COMPOSE FILE
+#
+# Docker Compose lets you define and run one or more containers together
+# using a single YAML file, instead of typing long "docker run" commands.
+#
+# Run everything:   docker compose up --build
+# Stop everything:  docker compose down
+# =============================================================================
+
+# Note: the top-level "version" field is obsolete in modern Docker Compose and
+# should be omitted — Compose auto-detects the format version.
+
+services:
+
+  # -------------------------------------------------------------------------
+  # SERVICE: hello-app
+  # A "service" is a container definition.  You can have many services here
+  # (e.g., app + database + cache), and Compose wires them together.
+  # -------------------------------------------------------------------------
+  hello-app:
+
+    # build: tells Compose to build the image from a Dockerfile
+    # instead of pulling a pre-built image from Docker Hub.
+    build:
+      context: .          # The build context — the folder sent to Docker daemon.
+                          # "." means the current directory (where this file lives).
+      dockerfile: Dockerfile  # Which Dockerfile to use (default name, could be omitted).
+
+    # container_name: gives the running container a human-readable name.
+    # Without this, Compose generates a name like "dockerexploration-hello-app-1".
+    container_name: java-hello-app
+
+    # ports: maps a port on your HOST machine to a port inside the CONTAINER.
+    # Format: "HOST_PORT:CONTAINER_PORT"
+    # "8080:8080" means: visiting localhost:8080 on your machine reaches
+    # port 8080 inside the container (where the Java app is listening).
+    ports:
+      - "8080:8080"
+
+    # restart: controls what Docker does if the container stops unexpectedly.
+    #   "no"            — never restart automatically (default)
+    #   "always"        — always restart (useful for production services)
+    #   "on-failure"    — restart only if the container exited with an error code
+    #   "unless-stopped"— restart unless you explicitly stop it
+    restart: on-failure
+
+    # environment: inject environment variables into the container.
+    # The Java app can read these with System.getenv("VAR_NAME").
+    # Great for passing config without baking it into the image.
+    environment:
+      - APP_ENV=development   # Example: your app could log more verbosely in dev
+
+    # healthcheck: Docker periodically runs this command inside the container
+    # to decide if the service is "healthy".  Unhealthy containers can be
+    # restarted automatically or blocked from receiving traffic.
+    healthcheck:
+      # curl the app's root URL; exit code 0 = healthy, non-zero = unhealthy.
+      test: ["CMD-SHELL", "curl -f http://localhost:8080 || exit 1"]
+      interval: 30s    # How often to run the check
+      timeout: 5s      # How long to wait for a response before marking unhealthy
+      retries: 3       # How many consecutive failures before marking unhealthy
+      start_period: 10s  # Grace period after container start before checks begin

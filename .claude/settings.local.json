@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose up *)",
+      "Read(//Applications/**)",
+      "Read(//usr/local/bin/**)",
+      "Bash(brew --version)",
+      "Bash(brew install *)",
+      "Read(//usr/local/**)",
+      "Bash(docker info *)",
+      "Bash(open /Applications/Docker.app)",
+      "Bash(curl -s http://localhost:8080)"
+    ]
+  }
+}
